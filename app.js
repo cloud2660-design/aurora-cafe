@@ -223,3 +223,27 @@
   }
 
 })();
+
+/* ---------------- PWA (offline) ---------------- */
+(function () {
+  if (!("serviceWorker" in navigator)) return;
+  var secure = location.protocol === "https:" ||
+    location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  if (!secure) return;
+
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").then(function (reg) {
+      // 새 버전이 준비되면 다음 방문에서 자동 적용
+      reg.addEventListener("updatefound", function () {
+        var sw = reg.installing;
+        if (!sw) return;
+        sw.addEventListener("statechange", function () {
+          if (sw.state === "installed" && navigator.serviceWorker.controller) {
+            sw.postMessage("SKIP_WAITING");
+          }
+        });
+      });
+    }).catch(function () {});
+  });
+})();
+

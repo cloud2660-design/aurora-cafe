@@ -1,0 +1,48 @@
+{
+  "name": "AURORA COFFEE — 한 잔의 여유가 하루를 바꿉니다",
+  "short_name": "AURORA",
+  "description": "도심 속 가장 편안한 휴식, AURORA COFFEE. 싱글 오리진 원두를 매일 아침 로스팅합니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait-primary",
+  "background_color": "#0a0806",
+  "theme_color": "#0a0806",
+  "categories": ["food", "lifestyle", "shopping"],
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "메뉴 보기",
+      "short_name": "메뉴",
+      "url": "./#menu"
+    },
+    {
+      "name": "매장 찾기",
+      "short_name": "매장",
+      "url": "./#locations"
+    }
+  ]
+}
