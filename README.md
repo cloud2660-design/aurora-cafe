@@ -42,9 +42,17 @@ index.html   마크업 (전체 섹션)
 styles.css   디자인 시스템 · 반응형
 app.js       인터랙션 (로더/필터/토글/리빌/틸트)
 scene.js     Three.js 추출 씬
+
+assets/fonts/    Pretendard · Manrope · Instrument Serif (로컬 woff2)
+assets/img/      메뉴/공간 이미지 22장 (로컬 JPEG)
+vendor/          Three.js r128 (로컬)
 ```
 
 ## 참고
 
-- Three.js는 cdnjs의 r128 UMD 빌드를 사용합니다(빌드 불필요, `file://`에서도 동작).
-- 이미지는 Unsplash CDN을 사용하므로 인터넷 연결이 필요합니다.
+- **외부 의존성 0** — 폰트, 이미지, Three.js를 모두 저장소 안에 포함했습니다.
+  인터넷이 없어도, CDN이 막혀도 동일하게 동작합니다.
+- 모든 파일이 상대 경로로 연결되어 있어 `file://`로 `index.html`을 열어도 됩니다.
+  (다만 로컬 서버 사용을 권장합니다.)
+- Pretendard는 dynamic-subset(92개 조각) 방식이라, 브라우저가 실제로 쓰인 글자 조각만 내려받습니다.
+
